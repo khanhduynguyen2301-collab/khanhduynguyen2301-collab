@@ -15,10 +15,6 @@
 
 ### 📈 StockForecastRisk — volatility &amp; tail-risk engine for the S&amp;P 500
 
-<a href="https://github.com/khanhduynguyen2301-collab/StockForecastRisk">
-  <img src="https://raw.githubusercontent.com/khanhduynguyen2301-collab/StockForecastRisk/main/docs/img/model_vs_baseline.png" width="560" alt="Volatility model beats the persistence baseline in every walk-forward fold">
-</a>
-
 - Forecasts volatility and VaR / CVaR for **497 stocks** from **1.9M+ rows** (2010–2026), served by a **live FastAPI service** and a Streamlit dashboard.
 - **~15% lower error than a persistence baseline in every walk-forward fold.**
 - I also tried predicting price direction with boosted trees, an LSTM and a ranking model. **None beat a naive baseline**, so the engine refuses to predict direction instead of shipping a signal that isn't real.
