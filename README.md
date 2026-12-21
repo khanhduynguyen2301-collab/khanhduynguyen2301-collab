@@ -1,30 +1,56 @@
-### Hi, I'm Khanh Duy Nguyen 👋
-
-Second-year Computer Science & Data Science student at the University of Calgary (Honours, Co-op).
-I build ML systems that are honest about what they can and can't predict, mostly in finance and energy.
-
-**Looking for:** a software, ML or data internship for **May–August 2027**.
+<h2 align="center">Khanh Duy Nguyen</h2>
+<p align="center">
+  <b>I build ML systems that report only what the evidence supports.</b><br>
+  CS &amp; Data Science @ University of Calgary · Honours · Co-op<br>
+  🔎 Looking for a <b>software / ML engineering internship, May–Aug 2027</b>
+</p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/khanh-duy-nguyen-46793428b">LinkedIn</a> ·
+  <a href="mailto:khanhduy.nguyen2301@gmail.com">Email</a> ·
+  <a href="https://stockforecastrisk.onrender.com/docs">Live API</a> ·
+  <a href="https://solar-ai-chi.vercel.app">Live demo</a>
+</p>
 
 ---
 
-#### 🔧 Featured projects
+### 📈 StockForecastRisk — volatility &amp; tail-risk engine for the S&amp;P 500
 
-**[StockForecastRisk](https://github.com/khanhduynguyen2301-collab/StockForecastRisk)** · Python, XGBoost, FastAPI, Streamlit, Docker
-Volatility and tail-risk (VaR / CVaR) engine for ~500 S&P 500 stocks.
-I tested price-direction forecasts with purged walk-forward validation, found no reliable edge, and built the engine around risk instead.
+<a href="https://github.com/khanhduynguyen2301-collab/StockForecastRisk">
+  <img src="https://raw.githubusercontent.com/khanhduynguyen2301-collab/StockForecastRisk/main/docs/img/model_vs_baseline.png" width="560" alt="Volatility model beats the persistence baseline in every walk-forward fold">
+</a>
 
-**[Solar Farm AI](https://github.com/khanhduynguyen2301-collab/solar-ai)** · PyTorch, XGBoost, FastAPI, Spring Boot, Next.js
-Team project from the IEEE SAS Industry Hackathon, which I led. A multi-agent system chooses solar panel tilt from weather forecasts, with safety rules that block unsafe moves.
-Simulated result: ~4.5% more net energy than a fixed panel row.
+- Forecasts volatility and VaR / CVaR for **497 stocks** from **1.9M+ rows** (2010–2026), served by a **live FastAPI service** and a Streamlit dashboard.
+- **~15% lower error than a persistence baseline in every walk-forward fold.**
+- I also tried predicting price direction with boosted trees, an LSTM and a ranking model. **None beat a naive baseline**, so the engine refuses to predict direction instead of shipping a signal that isn't real.
+- Naive VaR breached its 5% target **~14% of the time in 2020 and 2022**. Volatility-filtered historical simulation brought the pooled rate to **~5.8%**, and the remaining crisis-year gap is disclosed in every API response.
 
-#### 💼 Currently
+`Python` `XGBoost` `FastAPI` `Streamlit` `Docker` `pytest` · [Code](https://github.com/khanhduynguyen2301-collab/StockForecastRisk) · [Try the API](https://stockforecastrisk.onrender.com/docs)
 
-- Software Developer & AI Engineer on an AI negotiation-agent project at **FinTech Calgary**
+---
 
-#### 🧰 Tools I use
+### ☀️ Solar Farm AI — multi-agent panel control (IEEE SAS Industry Hackathon)
 
-Python · Java · SQL · TypeScript · FastAPI · Spring Boot · Next.js · PostgreSQL · PyTorch · XGBoost · scikit-learn · Docker · GitHub Actions
+- Led a team of 3. I built the models, optimizer, agents and backend: agents propose a panel tilt each hour, and a **deterministic safety agent has the final say**.
+- A PyTorch LSTM picked the best simulated tilt in **96% of daylight hours** in a held-out year, versus 76% for XGBoost. Net energy rose **~4.5%** over a fixed panel row (simulated).
+- After the event, I added the inference API, a **Java Spring Boot control service**, Docker and CI. The repo now runs **1,000+ tests**.
 
-#### 📫 Contact
+`PyTorch` `FastAPI` `Spring Boot` `PostgreSQL` `Next.js` `Cloud Run` · [Code](https://github.com/khanhduynguyen2301-collab/solar-ai) · [Live demo](https://solar-ai-chi.vercel.app)
 
-[LinkedIn](https://www.linkedin.com/in/khanh-duy-nguyen-46793428b) · khanhduy.nguyen2301@gmail.com
+---
+
+### 🛠️ What I'm working on
+
+- **FinTech Calgary**: Software Developer &amp; AI Engineer on an AI negotiation agent. Backend, API design, and a reinforcement-learning bargaining strategy.
+- **CloudMargin AI**: a cloud-cost anomaly detector that explains the likely cause before anyone acts on it.
+
+### 💡 Lessons that changed how I build
+
+- **A negative result is still a result.** Reporting that direction prediction failed made StockForecastRisk more credible, not less.
+- **Check the simulator before trusting the agent.** An RL agent that repeated one move 89% of the time was exploiting a flaw in the simulator, not learning to negotiate.
+- **The model only proposes; deterministic code decides.** Safety rules belong outside the model.
+
+### 🧰 Stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,java,ts,postgres,fastapi,spring,nextjs,pytorch,sklearn,docker,gcp,githubactions&perline=12" alt="Python, Java, TypeScript, PostgreSQL, FastAPI, Spring Boot, Next.js, PyTorch, scikit-learn, Docker, Google Cloud, GitHub Actions">
+</p>
